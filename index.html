@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#5145ab" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Попохлоп" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="app.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="icon-192.png" />
+    <title>Попохлоп • Марсик</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg style="position: absolute; width: 0; height: 0" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="coin" viewBox="0 0 48 48">
+          <g transform="rotate(-17 24 24)" stroke-linejoin="round">
+            <circle cx="24" cy="25" r="21" fill="#e37c25" stroke="#733452" stroke-width="3" />
+            <circle cx="24" cy="22" r="20" fill="#ffda48" stroke="#fff7a2" stroke-width="2" />
+            <circle cx="24" cy="22" r="15.6" fill="#ffb329" stroke="#e68a21" stroke-width="1.7" />
+            <g fill="#a84f31">
+              <ellipse cx="14" cy="20" rx="2.4" ry="3.2" />
+              <ellipse cx="20.6" cy="15.2" rx="2.7" ry="3.5" />
+              <ellipse cx="28.4" cy="15.2" rx="2.7" ry="3.5" />
+              <ellipse cx="34" cy="20" rx="2.4" ry="3.2" />
+              <path d="M16 28Q24 13 32 28Q34 34 26 32L22 32Q14 34 16 28" />
+            </g>
+            <path d="M10 11Q14 5 23 4" stroke="white" stroke-linecap="round" stroke-width="3" fill="none" />
+          </g>
+        </symbol>
+        <symbol id="bolt" viewBox="0 0 48 48">
+          <path
+            d="M24 4 6 27l15-1-4 18L42 16H27l7-12Z"
+            fill="#fff7b5"
+            stroke="#673452"
+            stroke-width="3.8"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="cup" viewBox="0 0 48 48">
+          <g stroke="#552f55" stroke-width="3" stroke-linejoin="round">
+            <path d="M12 11H4Q4 25 18 24M36 11h8Q44 25 30 24" fill="none" />
+            <path fill="#f59a3e" d="M21 26H27V37H21ZM14 36H34L37 43H11Z" />
+            <path fill="#ffcd48" d="M10 6H38Q38 30 24 30T10 6Z" />
+          </g>
+          <path fill="#fffaac" d="M24 9l2 5 5 1-4 4 1 5-4-3-4 3 1-5-4-4 5-1Z" />
+        </symbol>
+        <symbol id="book" viewBox="0 0 48 48">
+          <g stroke="#502c59" stroke-width="3" stroke-linejoin="round">
+            <path d="M4 9 24 12 44 9V37L24 41 4 37Z" fill="#9680ee" />
+            <path d="M7 5Q18 4 24 10Q30 4 41 5V33Q32 32 24 38Q15 32 7 33Z" fill="#fff7d6" />
+            <path d="M24 10V37M12 16l7 1m-7 5 7 1" fill="none" />
+            <path d="M29 8 36 6V23L32 20 29 24Z" fill="#ff7580" stroke-width="1.5" />
+          </g>
+        </symbol>
+        <symbol id="sound" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M2 8h4l7-6v20l-7-6H2Z" />
+          <path
+            d="M16 8q4 4 0 8m3-11q7 7 0 14"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="mute" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M2 8h4l7-6v20l-7-6H2Z" />
+          <path d="m16 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="2.6" />
+        </symbol>
+        <symbol id="gear" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            fill-rule="evenodd"
+            d="m9 2 1-2h4l1 3 2 1 3-1 2 3-1 3 3 1v4l-3 1-1 2 1 3-3 2-3-1-1 3h-4l-1-3-2-1-3 1-2-3 1-3-3-1v-4l3-1 1-2-1-3 3-2 2 1ZM12 7a5 5 0 1 0 .01 10A5 5 0 0 0 12 7"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <main>
+      <canvas id="sky"></canvas><canvas id="gl" aria-label="Марсик"></canvas><canvas id="effects"></canvas>
+      <header>
+        <div class="top">
+          <button data-open="profile" id="profile"><span>А</span><b>Аня</b>⌄</button>
+          <div>
+            <button id="audio" aria-label="Звук"></button
+            ><button data-open="settings" aria-label="Настройки">
+              <svg><use href="#gear" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="wallet">
+          <svg><use href="#coin" /></svg><strong id="score">0</strong>
+        </div>
+        <button id="level" data-open="profile">
+          <span id="location"></span><i><em id="bar"></em></i>
+        </button>
+      </header>
+      <div id="status"><strong id="combo"></strong><span id="buff"></span></div>
+      <div id="hint">
+        Хлопни по попе!<svg viewBox="0 0 66 56"><path d="M12 2Q4 38 51 43M40 28l14 15-19 8" /></svg>
+      </div>
+      <div id="wish" hidden><span></span><b></b></div>
+      <div id="notice" role="status"></div>
+      <footer>
+        <button data-open="guide">
+          <svg><use href="#book" /></svg>Приёмы</button
+        ><button data-open="tree" id="tree">
+          <svg><use href="#bolt" /></svg>Прокачка<span id="badge"></span></button
+        ><button data-open="awards">
+          <svg><use href="#cup" /></svg>Награды
+        </button>
+      </footer>
+      <button id="exit" hidden>Выйти ×</button>
+    </main>
+    <div id="shade" hidden>
+      <section role="dialog" aria-modal="true" aria-labelledby="title">
+        <div class="title">
+          <h1 id="title"></h1>
+          <button id="close" aria-label="Закрыть">×</button>
+        </div>
+        <div id="panel"></div>
+      </section>
+    </div>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

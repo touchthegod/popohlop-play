@@ -1,0 +1,17 @@
+{
+  "name": "Попохлоп",
+  "short_name": "Попохлоп",
+  "description": "Хлопай, гладь и щекочи Марсика",
+  "lang": "ru",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#5145ab",
+  "background_color": "#5546ad",
+  "icons": [
+    {"src": "icon-192.png", "type": "image/png", "sizes": "192x192"},
+    {"src": "icon-512.png", "type": "image/png", "sizes": "512x512"}
+  ]
+}
