@@ -1,0 +1,33 @@
+name: Check public game
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/check.yml']
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check the live app and its offline resources over HTTPS
+        run: |
+          python3 - <<'PY'
+          from urllib.request import urlopen
+          import json, re
+          base = 'https://touchthegod.github.io/popohlop-play/'
+          def fetch(path):
+              with urlopen(base + path, timeout=15) as response:
+                  data = response.read()
+                  assert response.status == 200 and data, path
+                  print(path, len(data))
+                  return data
+          assert 'Попохлоп' in fetch('').decode()
+          assets = re.findall(r"'([a-z0-9.-]+\.[a-z0-9]+)'", fetch('sw.js').decode().split('const files = [')[1].split(']')[0])
+          assert 'mars.bin' in assets and 'main.js' in assets
+          for name in assets:
+              data = fetch(name)
+              if name == 'app.webmanifest':
+                  assert json.loads(data)['display'] == 'standalone'
+              if name == 'mars.bin':
+                  assert len(data) > 800000
+          PY
